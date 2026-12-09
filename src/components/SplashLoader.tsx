@@ -6,40 +6,23 @@ interface SplashLoaderProps {
   onComplete?: () => void;
 }
 
-const SESSION_KEY = 'sadguru_splash_seen';
-
 export function SplashLoader({ onComplete }: SplashLoaderProps) {
-  const [visible, setVisible] = useState(() => {
-    try {
-      return window.sessionStorage.getItem(SESSION_KEY) !== '1';
-    } catch {
-      return true;
-    }
-  });
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    if (!visible) {
-      onComplete?.();
-      return;
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
     }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+
     const timer = window.setTimeout(() => {
-      try {
-        window.sessionStorage.setItem(SESSION_KEY, '1');
-      } catch {
-        // Ignore storage errors in restricted contexts
-      }
       setVisible(false);
       onComplete?.();
-    }, 650);
+    }, 850);
     return () => window.clearTimeout(timer);
-  }, [visible, onComplete]);
+  }, [onComplete]);
 
   const dismissNow = () => {
-    try {
-      window.sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      // Ignore storage errors
-    }
     setVisible(false);
     onComplete?.();
   };
@@ -50,7 +33,7 @@ export function SplashLoader({ onComplete }: SplashLoaderProps) {
         <motion.div
           key="splash"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
           onClick={dismissNow}
           className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-brand-deep px-6 text-center"
           aria-label="Loading Sadguru Events"
@@ -67,7 +50,7 @@ export function SplashLoader({ onComplete }: SplashLoaderProps) {
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex flex-col items-center"
           >
             <img
@@ -88,7 +71,7 @@ export function SplashLoader({ onComplete }: SplashLoaderProps) {
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 0.58, ease: [0.25, 1, 0.5, 1] }}
+                transition={{ duration: 0.75, ease: [0.25, 1, 0.5, 1] }}
                 style={{ transformOrigin: 'left' }}
                 className="h-full w-full bg-gradient-to-r from-accent-dark via-accent-light to-accent"
               />
