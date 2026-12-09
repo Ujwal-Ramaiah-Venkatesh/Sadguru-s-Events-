@@ -19,12 +19,16 @@ export function Hero({ onViewPackages, onBookClick }: HeroProps) {
         <img
           src="/images/grand-honeycomb-led-stage.webp"
           alt="Sadguru Events grand honeycomb LED and crystal chandelier reception stage in Davangere"
+          loading="eager"
+          fetchPriority="high"
           className="hidden h-full w-full object-cover object-center md:block"
         />
         {/* Mobile Portrait 9:16 Traditional Temple Mandap */}
         <img
           src="/images/temple-mandap-crimson.webp"
           alt="Sadguru Events carved temple wedding mandap with crimson and rose florals in Davangere"
+          loading="eager"
+          fetchPriority="high"
           className="h-full w-full object-cover object-center md:hidden"
         />
 
